@@ -18,15 +18,15 @@ import {
 
 const SLIDES = [
   { id: 1, title: 'Welcome & LG Group Team', tag: 'Welcome' },
-  { id: 2, title: 'Project Overview & 3 Mathematical Pillars', tag: 'Overview' },
-  { id: 3, title: 'Scalar Fields: Continuous ℝ vs. Modular ℤₚ', tag: 'Fields' },
-  { id: 4, title: 'The 7 Field Axioms & Zero Divisors', tag: 'Axioms' },
-  { id: 5, title: 'Bijections & Cayley Multiplication Tables', tag: 'Matrices' },
-  { id: 6, title: 'Extended Euclidean Algorithm & Bézout', tag: 'Inverses' },
-  { id: 7, title: 'Affine Cipher Cryptography & GF(2⁸)', tag: 'Crypto' },
-  { id: 8, title: 'Vectors, Euclidean Norm & Zero-Safe Units', tag: 'Vectors' },
-  { id: 9, title: 'Dot Product, AI Cosine & Applications', tag: 'AI Math' },
-  { id: 10, title: 'Thank You & Q&A Closing', tag: 'Closing' },
+  { id: 2, title: 'What FieldLab Explains (3 Parts)', tag: 'Overview' },
+  { id: 3, title: 'Normal Numbers vs. Clock Numbers', tag: 'Numbers' },
+  { id: 4, title: 'The 7 Simple Rules of a Field', tag: '7 Rules' },
+  { id: 5, title: 'Clean Shuffling & Multiplication Table', tag: 'Tables' },
+  { id: 6, title: 'How We Find the Unlock Key', tag: 'Keys' },
+  { id: 7, title: 'Locking & Unlocking Secret Words', tag: 'Cipher' },
+  { id: 8, title: 'Arrows (Vectors) & Safe Zero Check', tag: 'Arrows' },
+  { id: 9, title: 'Angle Score (Dot Product) & Real Uses', tag: 'AI Math' },
+  { id: 10, title: 'Thank You & Questions', tag: 'Closing' },
 ]
 
 export default function App() {

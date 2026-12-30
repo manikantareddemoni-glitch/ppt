@@ -25,20 +25,17 @@ function SlideHeader({ tag, title, subtitle, slideNum }) {
           {title}
         </h2>
       </div>
-      <div className="flex items-center gap-2 shrink-0 pt-1">
-        <span className="font-mono text-xs font-bold text-[#6d28d9] bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-md">
-          SLIDE {String(slideNum).padStart(2, '0')} / 10
-        </span>
-      </div>
+      <span className="font-mono text-xs font-bold text-[#6d28d9] bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-md shrink-0 mt-1">
+        SLIDE {String(slideNum).padStart(2, '0')} / 10
+      </span>
     </div>
   )
 }
 
-/* SLIDE 1: WELCOME COVER SLIDE WITH LG GROUP MEMBERS */
+/* SLIDE 1: WELCOME COVER SLIDE */
 export function Slide01Welcome({ onNext }) {
   return (
     <div className="h-full w-full relative overflow-hidden bg-gradient-to-br from-[#17132b] via-[#1f193d] to-[#2d1b4e] text-white p-12 flex flex-col justify-between">
-      {/* Subtle geometric background accents */}
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
@@ -50,38 +47,35 @@ export function Slide01Welcome({ onNext }) {
         className="absolute -right-16 -top-16 w-[340px] h-[340px] rounded-full border border-violet-300/15 border-dashed pointer-events-none"
       />
 
-      {/* Top Tag */}
       <div className="relative z-10 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 font-mono text-xs font-bold tracking-wider uppercase">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" />
-          WELCOME TO OUR MATHEMATICS PRESENTATION
+          WELCOME TO OUR PROJECT PRESENTATION
         </div>
         <div className="font-mono text-xs text-violet-200/80">
-          MODULE 1 • LINEAR ALGEBRA &amp; FINITE FIELDS
+          MODULE 1 • EASY VISUAL MATH LAB
         </div>
       </div>
 
-      {/* Main Title Center */}
       <div className="relative z-10 grid grid-cols-12 gap-8 items-center my-auto">
         <div className="col-span-8 space-y-4">
           <div className="text-amber-400 font-mono text-sm font-bold tracking-widest uppercase">
-            PROJECT PRESENTATION
+            FIELDLAB PROJECT
           </div>
-          <h1 className="text-5xl font-extrabold tracking-tight leading-[1.12]">
-            FIELDLAB:{' '}
+          <h1 className="text-5xl font-extrabold tracking-tight leading-[1.15]">
+            Easy Visual Math for{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300">
-              Mathematics Behind Security &amp; Intelligence
+              Security &amp; AI
             </span>
           </h1>
-          <p className="text-base text-violet-100/85 leading-relaxed max-w-2xl">
-            Visualizing how <b>Finite Fields (ℤₚ)</b>, <b>Modular Cryptography</b>, and{' '}
-            <b>Vector Spaces &amp; Dot Products (ℝⁿ)</b> power modern encryption and Artificial Intelligence.
+          <p className="text-lg text-violet-100/85 leading-relaxed max-w-2xl">
+            We turn tricky math formulas into simple pictures and live animations—showing how secret codes work and how
+            arrows power smart AI.
           </p>
         </div>
 
-        {/* Animated Emblem */}
         <div className="col-span-4 flex items-center justify-center">
-          <div className="rounded-2xl bg-white/5 border border-white/15 p-5 backdrop-blur-xs">
+          <div className="rounded-2xl bg-white/5 border border-white/15 p-5">
             <svg viewBox="0 0 220 200" className="w-56 h-48">
               <motion.circle
                 cx={110}
@@ -146,7 +140,7 @@ export function Slide01Welcome({ onNext }) {
               key={member}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 + i * 0.06 }}
+              transition={{ delay: 0.1 + i * 0.06 }}
               className="px-3.5 py-2 rounded-xl bg-white/12 border border-white/20 text-xs font-extrabold tracking-wide text-white"
             >
               {member}
@@ -159,48 +153,48 @@ export function Slide01Welcome({ onNext }) {
           onClick={onNext}
           className="shrink-0 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#17132b] text-xs font-extrabold cursor-pointer transition-colors"
         >
-          Start Deck →
+          Start →
         </button>
       </div>
     </div>
   )
 }
 
-/* SLIDE 2: PROJECT OVERVIEW & 3 MATHEMATICAL PILLARS */
+/* SLIDE 2: WHAT OUR PROJECT DOES (SIMPLE OVERVIEW) */
 export function Slide02ProjectOverview() {
   const pillars = [
     {
       num: '01',
-      title: 'Finite Field Theory (ℤₚ)',
-      eq: 'a · a⁻¹ ≡ 1 (mod p)',
+      title: 'Clock Math (Prime Fields)',
+      eq: 'a × reverse ≡ 1 (mod p)',
       points: [
-        'Scalar Field foundations: continuous ℝ vs. modular ℤₚ',
-        'Verification of all 7 Mathematical Field Axioms',
-        'Zero-divisor detection & Cayley Latin-Square tables',
+        'Compare normal decimal numbers vs. clock numbers.',
+        'Check the 7 simple math rules for any size n.',
+        'See why prime numbers let us divide cleanly.',
       ],
       color: 'text-[#6d28d9]',
       badgeBg: 'bg-violet-50 border-violet-200 text-[#6d28d9]',
     },
     {
       num: '02',
-      title: 'Modular Cryptography',
-      eq: 'E(x) = (ax + b) mod m',
+      title: 'Secret Message Codes',
+      eq: 'Lock: (a × x + b) mod m',
       points: [
-        'Extended Euclidean Algorithm & Bézout’s Identity',
-        'Affine Cipher bijections with lossless inverse decryption',
-        'Euler totient keyspace φ(m)·m & bridge to AES GF(2⁸)',
+        'Find the unlock key step by step using division.',
+        'Lock and unlock words using clean number rules.',
+        'See how real AES security uses this same idea.',
       ],
       color: 'text-[#ea580c]',
       badgeBg: 'bg-orange-50 border-orange-200 text-[#c2410c]',
     },
     {
       num: '03',
-      title: 'Vector Algebra & AI Math',
-      eq: 'cos θ = (A · B) / (‖A‖‖B‖)',
+      title: 'Arrows (Vectors) & AI',
+      eq: 'Score = (A · B) ÷ (‖A‖ × ‖B‖)',
       points: [
-        'Scalars vs. 2D/3D Vectors & negative scalar direction flips',
-        'Euclidean L₂ Norm & Zero-Vector safe unit normalization',
-        'Orthogonality (90°) & Cosine Similarity for AI embeddings',
+        'Learn how arrows stretch, shrink, and flip backwards.',
+        'Make any arrow length = 1 safely (no zero crash).',
+        'Measure the angle between arrows like AI does.',
       ],
       color: 'text-[#059669]',
       badgeBg: 'bg-emerald-50 border-emerald-200 text-[#047857]',
@@ -210,24 +204,23 @@ export function Slide02ProjectOverview() {
   return (
     <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-5">
       <SlideHeader
-        tag="PROJECT INTRODUCTION"
-        title="What FieldLab Solves & Mathematical Pillars"
-        subtitle="Transforming abstract algebra & geometry into visual, step-by-step proofs"
+        tag="ABOUT THE PROJECT"
+        title="What FieldLab Explains in 3 Simple Parts"
+        subtitle="Learning math through live animations instead of long text"
         slideNum={2}
       />
 
       <div className="ppt-card rounded-2xl px-6 py-4 flex items-center justify-between gap-6">
         <div className="space-y-1">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">PROJECT OBJECTIVE</div>
-          <p className="text-sm text-[#1a1829] leading-relaxed">
-            Pure mathematics often feels abstract on paper. <b>FieldLab</b> bridges theory and intuition by animating
-            how primality creates invertible fields, how modular inverses unlock secret messages, and how dot products
-            measure similarity in geometry and AI.
+          <div className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">OUR MAIN GOAL</div>
+          <p className="text-base text-[#1a1829] leading-relaxed">
+            <b>FieldLab</b> shows why <b>Prime Numbers</b> lock secret data safely and how <b>Vectors (Arrows)</b> help
+            computers and AI compare ideas.
           </p>
         </div>
         <div className="shrink-0 flex items-center gap-2 font-mono text-xs font-bold bg-[#faf9f6] border border-[#e6e2f0] px-4 py-2.5 rounded-xl">
           <Award className="w-4 h-4 text-[#6d28d9]" />
-          8 Core Concepts Visualized
+          Live Visual Demos
         </div>
       </div>
 
@@ -238,29 +231,24 @@ export function Slide02ProjectOverview() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.08 }}
-            className="ppt-card rounded-2xl p-5 flex flex-col justify-between"
+            className="ppt-card rounded-2xl p-6 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className={`px-2.5 py-0.5 rounded-md border font-mono text-xs font-bold ${p.badgeBg}`}>
-                  PILLAR {p.num}
-                </span>
-              </div>
-              <h3 className="text-lg font-extrabold text-[#1a1829]">{p.title}</h3>
+              <span className={`inline-block px-2.5 py-0.5 rounded-md border font-mono text-xs font-bold ${p.badgeBg}`}>
+                PART {p.num}
+              </span>
+              <h3 className="text-xl font-extrabold text-[#1a1829]">{p.title}</h3>
               <div className={`font-mono text-xs font-bold bg-[#faf9f6] border border-[#e6e2f0] px-3 py-1.5 rounded-lg ${p.color}`}>
                 {p.eq}
               </div>
-              <ul className="space-y-2 pt-1 text-xs text-[#534f6b] leading-relaxed">
+              <ul className="space-y-2.5 pt-1 text-sm text-[#534f6b] leading-snug">
                 {p.points.map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#6d28d9] shrink-0" />
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#6d28d9] shrink-0" />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="pt-3 border-t border-[#e6e2f0] font-mono text-[11px] font-bold text-[#534f6b]">
-              Interactive Visual Verification Included
             </div>
           </motion.div>
         ))}
@@ -269,7 +257,7 @@ export function Slide02ProjectOverview() {
   )
 }
 
-/* SLIDE 3: SCALAR FIELDS (R vs Z_p) */
+/* SLIDE 3: NORMAL NUMBERS vs CLOCK NUMBERS */
 export function Slide03ScalarFields() {
   const [scaleK, setScaleK] = useState(1.5)
   const [n, setN] = useState(5)
@@ -292,20 +280,20 @@ export function Slide03ScalarFields() {
   return (
     <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-5">
       <SlideHeader
-        tag="CONCEPT 01 • SCALAR FIELDS"
-        title="Why Vector Spaces & Security Rely on Fields (ℝ vs. ℤₚ)"
-        subtitle="Comparing infinite continuous scaling against exact modular wrap-around"
+        tag="MATH IDEA 01 • TWO NUMBER WORLDS"
+        title="Normal Numbers (ℝ) vs. Clock Numbers (ℤₚ)"
+        subtitle="Why computers prefer clock numbers for security"
         slideNum={3}
       />
 
       <div className="grid grid-cols-2 gap-6 flex-1">
-        {/* Continuous Field R */}
         <div className="ppt-card rounded-2xl p-6 flex flex-col justify-between gap-3">
           <div>
-            <span className="ppt-pill px-2.5 py-0.5 rounded text-[11px] font-bold">CONTINUOUS FIELD: ℝ</span>
-            <h3 className="text-xl font-extrabold mt-2 text-[#1a1829]">Real Number Scaling (k · v)</h3>
+            <span className="ppt-pill px-2.5 py-0.5 rounded text-[11px] font-bold">1. NORMAL NUMBERS (ℝ)</span>
+            <h3 className="text-xl font-extrabold mt-2 text-[#1a1829]">Stretch or Shrink Smoothly (k × v)</h3>
             <p className="text-sm text-[#534f6b] mt-1 leading-relaxed">
-              Vectors scale smoothly by multipliers <i>k ∈ ℝ</i>, but digital storage suffers floating-point rounding.
+              Great for shapes and sizes, because decimals work. Bad for secret codes, because decimals cause tiny
+              rounding errors.
             </p>
           </div>
 
@@ -349,7 +337,7 @@ export function Slide03ScalarFields() {
           </svg>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#534f6b]">Test k:</span>
+            <span className="text-xs font-bold text-[#534f6b]">Pick k:</span>
             {[-1, 0.5, 1, 1.5, 2].map((k) => (
               <button
                 key={k}
@@ -365,15 +353,14 @@ export function Slide03ScalarFields() {
           </div>
         </div>
 
-        {/* Finite Field Z_n */}
         <div className="ppt-card rounded-2xl p-6 flex flex-col justify-between gap-3">
           <div>
             <span className="ppt-pill-warm px-2.5 py-0.5 rounded text-[11px] font-bold">
-              FINITE FIELD: ℤ{toSub(n)} = &#123;0 … {n - 1}&#125;
+              2. CLOCK NUMBERS (ℤ{toSub(n)}: 0 to {n - 1})
             </span>
-            <h3 className="text-xl font-extrabold mt-2 text-[#1a1829]">Exact Modular Clock Wrap-Around</h3>
+            <h3 className="text-xl font-extrabold mt-2 text-[#1a1829]">Numbers Wrap Around Like a Clock</h3>
             <p className="text-sm text-[#534f6b] mt-1 leading-relaxed">
-              Integers stay bounded modulo <i>n</i> with zero rounding error—critical for lossless encryption.
+              Every answer stays inside <b>0 to {n - 1}</b> with zero decimals. Exact math every single time!
             </p>
           </div>
 
@@ -416,6 +403,7 @@ export function Slide03ScalarFields() {
               <div className="font-mono font-extrabold text-[#059669] text-base">
                 ({startVal} + {jump}) mod {n} = {endVal}
               </div>
+              <div className="text-[#534f6b] font-semibold">Clock Size (n):</div>
               <div className="flex flex-wrap gap-1.5">
                 {[5, 6, 7, 11].map((mv) => (
                   <button
@@ -426,7 +414,7 @@ export function Slide03ScalarFields() {
                       n === mv ? 'bg-[#6d28d9] text-white' : 'bg-white border border-[#e6e2f0]'
                     }`}
                   >
-                    ℤ{toSub(mv)}
+                    {mv}
                   </button>
                 ))}
               </div>
@@ -452,16 +440,26 @@ export function Slide03ScalarFields() {
   )
 }
 
-/* SLIDE 4: THE 7 FIELD AXIOMS & ZERO DIVISORS */
+/* SLIDE 4: THE 7 SIMPLE FIELD RULES */
+const SIMPLE_RULES = [
+  'Adding two numbers stays inside the clock',
+  '0 + any number = same number (0 identity)',
+  'Order does not matter (a + b = b + a)',
+  'Multiplying stays inside the clock',
+  '1 × any number = same number (1 identity)',
+  'Brackets open cleanly: a × (b + c)',
+  'Every non-zero number has a reverse pair (for division)',
+]
+
 export function Slide04FieldAxioms() {
   const [n, setN] = useState(5)
   const [selectedEl, setSelectedEl] = useState(null)
   const ring = analyzeFiniteRing(n)
 
-  const size = 250
+  const size = 246
   const cx = size / 2
   const cy = size / 2
-  const r = 90
+  const r = 88
   const coords = ring.elements.map((val, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2
     return { val, x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }
@@ -489,18 +487,18 @@ export function Slide04FieldAxioms() {
       <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#e6e2f0]">
         <div>
           <span className="ppt-pill px-2.5 py-0.5 rounded font-mono text-[11px] font-bold">
-            CONCEPT 02 • THE 7 FIELD AXIOMS &amp; PRIMALITY RULE
+            MATH IDEA 02 • THE 7 RULES OF A FIELD
           </span>
           <h2 className="text-[28px] font-extrabold text-[#1a1829] mt-1">
-            Theorem: ℤₙ Forms a Field Iff <i>n</i> Is Prime
+            All 7 Rules Pass ONLY When <i>n</i> Is a Prime Number
           </h2>
         </div>
         <div className="flex gap-1.5">
           {[
-            { val: 5, label: 'ℤ₅ (Prime)' },
-            { val: 6, label: 'ℤ₆ (Composite)' },
-            { val: 7, label: 'ℤ₇ (Prime)' },
-            { val: 8, label: 'ℤ₈ (Composite)' },
+            { val: 5, label: '5 (Prime)' },
+            { val: 6, label: '6 (Not Prime)' },
+            { val: 7, label: '7 (Prime)' },
+            { val: 8, label: '8 (Not Prime)' },
           ].map((p) => (
             <button
               key={p.val}
@@ -524,7 +522,7 @@ export function Slide04FieldAxioms() {
           <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#e6e2f0]">
             <div>
               <div className="text-xl font-extrabold flex items-center gap-2 text-[#1a1829]">
-                ℤ{toSub(n)} → {ring.isField ? 'MATHEMATICAL FIELD' : 'NOT A FIELD'}
+                Clock ℤ{toSub(n)} → {ring.isField ? 'VALID FIELD (7/7)' : 'FAILS RULE #7 (6/7)'}
                 {ring.isField ? (
                   <CheckCircle2 className="w-5 h-5 text-[#059669]" />
                 ) : (
@@ -533,8 +531,8 @@ export function Slide04FieldAxioms() {
               </div>
               <div className="text-xs text-[#534f6b] mt-0.5">
                 {ring.isField
-                  ? `All non-zero elements in ℤ${toSub(n)} have unique inverses.`
-                  : `Zero divisors { ${ring.nonInvertible.join(', ')} } fail division in ℤ${toSub(n)}.`}
+                  ? `Every non-zero number in ℤ${toSub(n)} can divide cleanly!`
+                  : `Numbers { ${ring.nonInvertible.join(', ')} } share factors with ${n} and cannot divide!`}
               </div>
             </div>
 
@@ -558,29 +556,32 @@ export function Slide04FieldAxioms() {
           </div>
 
           <div className="divide-y divide-[#e6e2f0] my-auto">
-            {ring.axioms.map((ax, i) => (
-              <div key={ax.name} className="py-2 flex items-center justify-between text-sm">
-                <span className="font-semibold text-[#1a1829]">
-                  {i + 1}. {ax.name}
-                </span>
-                <span
-                  className={`px-2.5 py-0.5 rounded font-mono text-[11px] font-bold ${
-                    ax.passed ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
-                  }`}
-                >
-                  {ax.tag}
-                </span>
-              </div>
-            ))}
+            {SIMPLE_RULES.map((ruleText, i) => {
+              const passed = ring.axioms[i].passed
+              return (
+                <div key={ruleText} className="py-2 flex items-center justify-between text-sm">
+                  <span className="font-semibold text-[#1a1829]">
+                    {i + 1}. {ruleText}
+                  </span>
+                  <span
+                    className={`px-2.5 py-0.5 rounded font-mono text-[11px] font-bold ${
+                      passed ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
+                    }`}
+                  >
+                    {passed ? 'PASS' : 'FAIL'}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         </div>
 
         <div className="col-span-5 ppt-card rounded-2xl p-5 flex flex-col items-center justify-between">
           <div className="text-center">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
-              INTERACTIVE INVERSE RING
+              REVERSE PAIRS MAP
             </div>
-            <div className="text-xs text-[#534f6b]">Click a node to inspect its inverse equation</div>
+            <div className="text-xs text-[#534f6b]">Click any circle to see its reverse partner</div>
           </div>
 
           <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
@@ -642,18 +643,18 @@ export function Slide04FieldAxioms() {
           <div className="w-full rounded-xl bg-[#faf9f6] border border-[#e6e2f0] px-3 py-2 text-center font-mono text-xs">
             {selectedRec ? (
               selectedRec.element === 0 ? (
-                '0 = additive identity'
+                '0 stays 0 when added.'
               ) : selectedRec.hasInverse ? (
                 <span className="text-[#059669] font-bold">
                   {selectedRec.element} × {selectedRec.inverse} = {selectedRec.element * selectedRec.inverse} ≡ 1 (mod {n})
                 </span>
               ) : (
                 <span className="text-red-600 font-bold">
-                  gcd({selectedRec.element}, {n}) = {selectedRec.gcdVal} → Zero divisor!
+                  {selectedRec.element} has NO reverse pair!
                 </span>
               )
             ) : (
-              <span className="text-[#534f6b]">Green arcs = inverses • Red lines = zero divisors</span>
+              <span className="text-[#534f6b]">Green = Good pair • Red = Cannot divide</span>
             )}
           </div>
         </div>
@@ -662,7 +663,7 @@ export function Slide04FieldAxioms() {
   )
 }
 
-/* SLIDE 5: BIJECTIONS & CAYLEY TABLES */
+/* SLIDE 5: CLEAN SHUFFLING vs REPEATED ANSWERS */
 export function Slide05BijectionCayley() {
   const [n, setN] = useState(6)
   const [mult, setMult] = useState(2)
@@ -674,7 +675,7 @@ export function Slide05BijectionCayley() {
   outputs.forEach((y) => {
     hits[y] = (hits[y] || 0) + 1
   })
-  const isBijection = gcd(safeMult, n) === 1
+  const isClean = gcd(safeMult, n) === 1
 
   const w = 440
   const padX = 28
@@ -686,10 +687,10 @@ export function Slide05BijectionCayley() {
       <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#e6e2f0]">
         <div>
           <span className="ppt-pill px-2.5 py-0.5 rounded font-mono text-[11px] font-bold">
-            CONCEPT 03 • BIJECTIONS &amp; CAYLEY MULTIPLICATION MATRICES
+            MATH IDEA 03 • 1-TO-1 SHUFFLING &amp; MULTIPLICATION TABLES
           </span>
           <h2 className="text-[28px] font-extrabold text-[#1a1829] mt-1">
-            Latin-Square Permutations vs. Residue Collisions
+            Why Prime Numbers Never Repeat Answers
           </h2>
         </div>
         <div className="flex gap-1.5">
@@ -705,7 +706,7 @@ export function Slide05BijectionCayley() {
                 n === val ? 'bg-[#6d28d9] text-white' : 'ppt-card text-[#1a1829]'
               }`}
             >
-              ℤ{toSub(val)} ({val === 6 ? 'Composite' : 'Prime'})
+              n={val} ({val === 6 ? 'Not Prime' : 'Prime'})
             </button>
           ))}
         </div>
@@ -716,18 +717,18 @@ export function Slide05BijectionCayley() {
           <div className="flex items-center justify-between">
             <div>
               <div className="font-mono text-xs font-bold text-[#6d28d9]">
-                MULTIPLICATION MAP: x → ({safeMult} · x) mod {n}
+                TEST RULE: x → ({safeMult} × x) mod {n}
               </div>
               <div className="text-xs text-[#534f6b] mt-0.5">
-                {isBijection ? 'Every output appears once (reversible!)' : 'Collisions block inverse decryption!'}
+                {isClean ? 'Every input gets its own unique output!' : 'Repeated outputs! Information gets lost.'}
               </div>
             </div>
             <span
               className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold ${
-                isBijection ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
+                isClean ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
               }`}
             >
-              {isBijection ? 'BIJECTION' : 'COLLISION'}
+              {isClean ? 'UNIQUE (GOOD)' : 'REPEATED (BAD)'}
             </span>
           </div>
 
@@ -788,10 +789,10 @@ export function Slide05BijectionCayley() {
         <div className="col-span-6 ppt-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div className="font-mono text-xs font-bold text-[#ea580c]">
-              CAYLEY MULTIPLICATION TABLE (× mod {n})
+              MULTIPLICATION TABLE (× mod {n})
             </div>
             <p className="text-xs text-[#534f6b] mt-0.5">
-              Green <b className="font-mono">1</b> cells highlight inverse pairs. Red off-axis <b className="font-mono">0</b> cells prove zero divisors.
+              Green <b className="font-mono">1</b> = Reverse pair found. Red <b className="font-mono">0</b> = Broken!
             </p>
           </div>
 

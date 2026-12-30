@@ -32,13 +32,13 @@ function SlideHeader({ tag, title, subtitle, slideNum }) {
   )
 }
 
-/* SLIDE 6: EXTENDED EUCLIDEAN ALGORITHM & BEZOUT'S IDENTITY */
+/* SLIDE 6: HOW WE FIND THE UNLOCK KEY (EXTENDED EUCLID) */
 export function Slide06ExtendedEuclid() {
   const presets = [
-    { a: 5, m: 29, label: '(5, 29) Valid' },
-    { a: 3, m: 26, label: '(3, 26) Valid' },
+    { a: 5, m: 29, label: '(5, 29) Works' },
+    { a: 3, m: 26, label: '(3, 26) Works' },
     { a: 6, m: 26, label: '(6, 26) Fails' },
-    { a: 7, m: 11, label: '(7, 11) Valid' },
+    { a: 7, m: 11, label: '(7, 11) Works' },
   ]
   const [idx, setIdx] = useState(0)
   const { a, m } = presets[idx]
@@ -49,10 +49,10 @@ export function Slide06ExtendedEuclid() {
       <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#e6e2f0]">
         <div>
           <span className="ppt-pill px-2.5 py-0.5 rounded font-mono text-[11px] font-bold">
-            CONCEPT 04 • EXTENDED EUCLIDEAN ALGORITHM &amp; BÉZOUT&apos;S IDENTITY
+            MATH IDEA 04 • FINDING THE UNLOCK KEY
           </span>
           <h2 className="text-[28px] font-extrabold text-[#1a1829] mt-1">
-            Solving Modular Inverses: <i>a·s + m·t = gcd(a, m)</i>
+            Step-by-Step Division to Find Reverse Key <i>a⁻¹</i>
           </h2>
         </div>
         <div className="flex gap-1.5">
@@ -74,7 +74,7 @@ export function Slide06ExtendedEuclid() {
       <div className="grid grid-cols-12 gap-5 flex-1">
         <div className="col-span-7 ppt-card rounded-2xl p-5 flex flex-col justify-between">
           <div className="text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
-            EUCLIDEAN DIVISION CASCADE FOR a = {a}, m = {m}
+            REPEATED DIVISION STEPS (a = {a}, m = {m})
           </div>
           <div className="space-y-2.5 my-auto">
             {trace.steps.map((st, sIdx) => (
@@ -89,7 +89,7 @@ export function Slide06ExtendedEuclid() {
                 <span className="text-[#1a1829]">
                   {st.dividend} = <b>{st.quotient}</b> × {st.divisor} + <b className="text-[#ea580c]">{st.remainder}</b>
                 </span>
-                <span className="text-xs text-[#534f6b]">s={st.sAfter}, t={st.tAfter}</span>
+                <span className="text-xs text-[#534f6b]">rem = {st.remainder}</span>
               </motion.div>
             ))}
           </div>
@@ -99,26 +99,27 @@ export function Slide06ExtendedEuclid() {
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-[#faf9f6] border border-[#e6e2f0]">
               {trace.gcd === 1 ? <KeyRound className="w-4 h-4 text-[#059669]" /> : <ShieldAlert className="w-4 h-4 text-red-600" />}
-              gcd({a}, {m}) = {trace.gcd}
+              Common Factor gcd({a}, {m}) = {trace.gcd}
             </div>
             <h3 className="text-2xl font-extrabold text-[#1a1829]">
-              {trace.gcd === 1 ? `Inverse Found: a⁻¹ = ${trace.inverse}` : 'Inverse Does Not Exist'}
+              {trace.gcd === 1 ? `Unlock Key Found: ${trace.inverse}` : 'No Unlock Key!'}
             </h3>
             <p className="text-sm text-[#534f6b] leading-relaxed">
               {trace.gcd === 1
-                ? `Because gcd(${a}, ${m}) = 1, Bézout’s coefficients solve ${a}·(${trace.coeffA}) + ${m}·(${trace.coeffM}) = 1, proving ${a}⁻¹ ≡ ${trace.inverse} (mod ${m}).`
-                : `Because gcd(${a}, ${m}) = ${trace.gcd} > 1, multiplication mod ${m} collides and cannot be reversed.`}
+                ? `Because ${a} and ${m} share no common factor (gcd = 1), our method finds the exact unlock key ${trace.inverse}.`
+                : `Because ${a} and ${m} share factor ${trace.gcd}, this key locks words forever and cannot unlock them!`}
             </p>
           </div>
 
           <div className="rounded-xl p-4 bg-[#faf9f6] border border-[#e6e2f0] font-mono text-xs space-y-1.5">
-            <div className="text-[#6d28d9] font-bold">BÉZOUT PROOF CHECK</div>
-            <div className="text-sm font-bold text-[#1a1829]">
-              ({a})({trace.coeffA}) + ({m})({trace.coeffM}) = {a * trace.coeffA + m * trace.coeffM}
-            </div>
-            {trace.inverse !== null && (
-              <div className="text-[#059669] font-bold">
-                Verify: {a} × {trace.inverse} = {a * trace.inverse} ≡ {(a * trace.inverse) % m} (mod {m})
+            <div className="text-[#6d28d9] font-bold">SIMPLE PROOF CHECK</div>
+            {trace.inverse !== null ? (
+              <div className="text-[#059669] text-sm font-bold">
+                {a} × {trace.inverse} = {a * trace.inverse} ≡ 1 (mod {m})
+              </div>
+            ) : (
+              <div className="text-red-600 text-sm font-bold">
+                Cannot make 1 (mod {m}) with key {a}
               </div>
             )}
           </div>
@@ -128,7 +129,7 @@ export function Slide06ExtendedEuclid() {
   )
 }
 
-/* SLIDE 7: AFFINE CIPHER & GF(2^8) */
+/* SLIDE 7: SECRET MESSAGE CIPHER */
 export function Slide07AffineCipher() {
   const [mode26, setMode26] = useState(false)
   const [a, setA] = useState(5)
@@ -143,10 +144,10 @@ export function Slide07AffineCipher() {
       <div className="flex items-end justify-between gap-4 pb-3 border-b border-[#e6e2f0]">
         <div>
           <span className="ppt-pill px-2.5 py-0.5 rounded font-mono text-[11px] font-bold">
-            CONCEPT 05 • AFFINE CIPHER CRYPTOGRAPHY &amp; GF(2⁸)
+            MATH IDEA 05 • SECRET MESSAGE CIPHER
           </span>
           <h2 className="text-[28px] font-extrabold text-[#1a1829] mt-1">
-            Modular Bijections Encrypting &amp; Decrypting Text
+            Locking &amp; Unlocking Words Using Clock Math
           </h2>
         </div>
         <div className="flex gap-1.5">
@@ -157,7 +158,7 @@ export function Slide07AffineCipher() {
               !mode26 ? 'bg-[#6d28d9] text-white' : 'ppt-card text-[#1a1829]'
             }`}
           >
-            ℤ₂₉ Prime (29)
+            29 Letters (Prime)
           </button>
           <button
             type="button"
@@ -166,7 +167,7 @@ export function Slide07AffineCipher() {
               mode26 ? 'bg-[#6d28d9] text-white' : 'ppt-card text-[#1a1829]'
             }`}
           >
-            ℤ₂₆ Ring (26)
+            26 Letters (A–Z)
           </button>
         </div>
       </div>
@@ -175,16 +176,16 @@ export function Slide07AffineCipher() {
         <div className="col-span-5 ppt-card rounded-2xl p-5 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="rounded-xl bg-[#faf9f6] border border-[#e6e2f0] p-3.5 font-mono text-xs space-y-1.5">
-              <div className="text-[#6d28d9] font-bold">CIPHER LAWS</div>
-              <div>Encrypt: E(x) = (a·x + b) mod m</div>
-              <div>Decrypt: D(y) = a⁻¹·(y − b) mod m</div>
+              <div className="text-[#6d28d9] font-bold">LOCK &amp; UNLOCK FORMULAS</div>
+              <div>Lock Letter: (a × x + b) mod m</div>
+              <div>Unlock Letter: a⁻¹ × (y − b) mod m</div>
               <div className="text-[#059669] font-bold pt-1">
-                Keyspace φ(m)·m = {mode26 ? '12 × 26 = 312' : '28 × 29 = 812'} keys
+                Total Safe Keys = {mode26 ? '12 × 26 = 312' : '28 × 29 = 812'}
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-[#534f6b]">Test Word &amp; Key Multiplier a:</div>
+              <div className="text-xs font-bold text-[#534f6b]">Pick a Word &amp; Key (a):</div>
               <div className="flex gap-1.5">
                 {['MATH', 'FIELD', 'CRYPTO'].map((w) => (
                   <button
@@ -217,8 +218,8 @@ export function Slide07AffineCipher() {
           </div>
 
           <div className="rounded-xl p-3.5 bg-violet-50 border border-violet-200 text-xs text-[#1a1829]">
-            <b>Bridge to AES-128:</b> AES extends finite-field modular inverses into <b>GF(2⁸)</b> byte polynomials
-            for SubBytes &amp; MixColumns diffusion.
+            <b>Real Security Connection:</b> Modern <b>AES Encryption</b> uses a larger 256-byte finite field called{' '}
+            <b>GF(2⁸)</b> built on these exact same rules!
           </div>
         </div>
 
@@ -226,7 +227,7 @@ export function Slide07AffineCipher() {
           <div className="flex items-center justify-between font-mono text-xs font-bold">
             <span className="inline-flex items-center gap-1.5">
               {res.valid ? <Lock className="w-4 h-4 text-[#059669]" /> : <Unlock className="w-4 h-4 text-red-600" />}
-              gcd({a}, {res.m}) = {res.gcdVal} • {res.inverse !== null ? `a⁻¹ = ${res.inverse}` : 'BLOCKED KEY'}
+              gcd({a}, {res.m}) = {res.gcdVal} • {res.inverse !== null ? `Unlock Key = ${res.inverse}` : 'BROKEN KEY'}
             </span>
             <span className="text-sm text-[#6d28d9]">
               {word} → {res.ciphertext}
@@ -247,7 +248,7 @@ export function Slide07AffineCipher() {
                   ({a}×{row.x} + {b}) mod {res.m} = <b className="text-[#1a1829]">{row.y}</b>
                 </span>
                 <span className="col-span-2 font-extrabold text-[#ea580c]">→ &apos;{row.cipherChar}&apos;</span>
-                <span className="col-span-2 text-right font-bold text-[#059669]">D: &apos;{row.recoveredChar}&apos;</span>
+                <span className="col-span-2 text-right font-bold text-[#059669]">Back: &apos;{row.recoveredChar}&apos;</span>
               </motion.div>
             ))}
           </div>
@@ -257,14 +258,14 @@ export function Slide07AffineCipher() {
   )
 }
 
-/* SLIDE 8: VECTORS, EUCLIDEAN NORM & UNIT CIRCLE SAFETY */
+/* SLIDE 8: ARROWS (VECTORS), LENGTH & SAFE DIVISION CHECK */
 export function Slide08VectorsAndNorm() {
   const [k, setK] = useState(1.5)
   const presets = [
     { label: '[3, 4]', v: [3, 4] },
     { label: '[6, 8]', v: [6, 8] },
     { label: '[-4, 3]', v: [-4, 3] },
-    { label: '[0, 0] Zero Guard', v: [0, 0] },
+    { label: '[0, 0] Zero Check', v: [0, 0] },
   ]
   const [vIdx, setVIdx] = useState(0)
   const v = presets[vIdx].v
@@ -286,9 +287,9 @@ export function Slide08VectorsAndNorm() {
   return (
     <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-4">
       <SlideHeader
-        tag="CONCEPT 06 • VECTORS, EUCLIDEAN NORM & ZERO-VECTOR GUARD"
-        title="Magnitude, Negative Scalar Flips & Unit Normalization"
-        subtitle="Computing ‖v‖ = √(v₁² + v₂²) and unit direction û = v / ‖v‖ safely"
+        tag="MATH IDEA 06 • ARROWS (VECTORS), LENGTH & SAFE CHECK"
+        title="Arrow Size, Flipping Backwards & Unit Arrows"
+        subtitle="Measuring arrow length and shrinking any arrow to length 1 safely"
         slideNum={8}
       />
 
@@ -296,18 +297,18 @@ export function Slide08VectorsAndNorm() {
         <div className="col-span-6 ppt-card rounded-2xl p-5 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="rounded-xl bg-[#faf9f6] border border-[#e6e2f0] p-4 font-mono text-xs space-y-1.5">
-              <div>Vector: v = [{v[0]}, {v[1]}] • Scalar k = {k}</div>
-              <div>Euclidean Norm: ‖v‖ = √({v[0]}² + {v[1]}²) = <b>{mag.toFixed(2)}</b></div>
+              <div>Arrow: v = [{v[0]}, {v[1]}] • Multiplier k = {k}</div>
+              <div>Arrow Length: ‖v‖ = √({v[0]}² + {v[1]}²) = <b>{mag.toFixed(2)}</b></div>
               <div>
-                Unit Vector: û = v / ‖v‖ ={' '}
+                Length-1 Arrow: û = v ÷ Length ={' '}
                 <b className={isZero ? 'text-red-600' : 'text-[#059669]'}>
-                  {isZero ? 'UNDEFINED (Guarded!)' : `[${u[0]}, ${u[1]}]`}
+                  {isZero ? 'STOPPED (Zero Arrow!)' : `[${u[0]}, ${u[1]}]`}
                 </b>
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-[#534f6b]">Test Vector &amp; Scalar Multiplier k:</div>
+              <div className="text-xs font-bold text-[#534f6b]">Test Arrow &amp; Multiplier (k):</div>
               <div className="flex flex-wrap gap-1.5">
                 {presets.map((p, i) => (
                   <button
@@ -346,8 +347,8 @@ export function Slide08VectorsAndNorm() {
           >
             <ShieldCheck className="w-4 h-4 shrink-0" />
             {isZero
-              ? 'Zero-Vector Guard: ‖0‖ = 0 trapped explicitly before division!'
-              : 'Negative k flips direction 180°; û projects cleanly onto Unit Circle r = 1.'}
+              ? 'Safe Check: Length is 0, so we stop before dividing by zero!'
+              : 'Negative k flips the arrow backwards. Green arrow always sits on circle r = 1.'}
           </div>
         </div>
 
@@ -382,7 +383,7 @@ export function Slide08VectorsAndNorm() {
   )
 }
 
-/* SLIDE 9: DOT PRODUCT, COSINE SIMILARITY & REAL-WORLD IMPACT */
+/* SLIDE 9: DOT PRODUCT, SIMILARITY SCORE & REAL LIFE USES */
 export function Slide09DotCosineImpact() {
   const [angleDeg, setAngleDeg] = useState(45)
   const rad = (angleDeg * Math.PI) / 180
@@ -398,23 +399,23 @@ export function Slide09DotCosineImpact() {
   return (
     <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-4">
       <SlideHeader
-        tag="CONCEPT 07 • DOT PRODUCT, COSINE SIMILARITY & REAL-WORLD APPLICATIONS"
-        title="How Inner Products Measure AI Meaning & Geometry"
-        subtitle="A · B = ‖A‖‖B‖ cos θ powering orthogonality, 3D graphics, cryptography & LLMs"
+        tag="MATH IDEA 07 • ANGLE SCORE & REAL-WORLD USES"
+        title="How Dot Product Checks Similarity in AI & Games"
+        subtitle="Checking if two arrows point the same way, at 90°, or opposite ways"
         slideNum={9}
       />
 
       <div className="grid grid-cols-12 gap-5 flex-1">
         <div className="col-span-6 ppt-card rounded-2xl p-5 flex flex-col justify-between">
           <div className="rounded-xl bg-[#faf9f6] border border-[#e6e2f0] p-3.5 font-mono text-xs space-y-1">
-            <div>Dot Product: A · B = ∑ aᵢbᵢ = ‖A‖‖B‖ cos θ</div>
-            <div className="text-[#6d28d9] font-bold">Cosine Similarity: cos θ = (A · B) / (‖A‖‖B‖) ∈ [-1, +1]</div>
+            <div>Dot Product = ‖A‖ × ‖B‖ × cos(Angle)</div>
+            <div className="text-[#6d28d9] font-bold">Similarity Score = cos(Angle) from -1 to +1</div>
           </div>
 
           <div className="space-y-2">
             <div className="flex justify-between font-mono text-xs font-bold">
-              <span>Angle θ = {angleDeg}°</span>
-              <span className="text-[#ea580c]">cos({angleDeg}°) = {cosVal.toFixed(3)}</span>
+              <span>Angle = {angleDeg}°</span>
+              <span className="text-[#ea580c]">Score = {cosVal.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -442,13 +443,13 @@ export function Slide09DotCosineImpact() {
 
           <div className="grid grid-cols-3 gap-2 text-[11px] font-semibold">
             <div className="p-2.5 rounded-xl bg-violet-50 border border-violet-200 text-[#5b21b6]">
-              <b>Security:</b> AES GF(2⁸), RSA &amp; ECC keys
+              <b>Security:</b> AES &amp; RSA locks
             </div>
             <div className="p-2.5 rounded-xl bg-orange-50 border border-orange-200 text-[#c2410c]">
-              <b>3D Graphics:</b> Surface light angle N · L
+              <b>3D Games:</b> Light &amp; shadow
             </div>
             <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[#047857]">
-              <b>AI / LLMs:</b> Semantic embedding match
+              <b>AI Models:</b> Matching meaning
             </div>
           </div>
         </div>
@@ -465,7 +466,13 @@ export function Slide09DotCosineImpact() {
             <circle cx={bx} cy={by} r={5} fill="#6d28d9" />
             <text x={bx - 8} y={by - 10} className="font-mono text-[10px] font-bold fill-[#6d28d9]">B</text>
             <text x={cx} y={180} textAnchor="middle" className="font-mono text-[11px] font-bold fill-[#ea580c]">
-              {angleDeg === 90 ? '90° Orthogonal (Dot = 0)' : `Projection cos θ = ${cosVal.toFixed(2)}`}
+              {angleDeg === 0
+                ? 'Same Way (+1)'
+                : angleDeg === 90
+                  ? '90° = Totally Different (0)'
+                  : angleDeg === 180
+                    ? 'Opposite Ways (-1)'
+                    : `Score cos θ = ${cosVal.toFixed(2)}`}
             </text>
           </svg>
         </div>
@@ -487,9 +494,9 @@ export function Slide10ThankYou({ onRestart }) {
       <div className="relative z-10 flex items-center justify-between">
         <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-xs font-bold text-amber-300">
           <Sparkles className="w-3.5 h-3.5" />
-          SLIDE 10 / 10 • PRESENTATION COMPLETE
+          SLIDE 10 / 10 • END OF PRESENTATION
         </span>
-        <span className="font-mono text-xs text-violet-200/80">QUESTIONS &amp; LIVE VIVA DISCUSSION</span>
+        <span className="font-mono text-xs text-violet-200/80">ANY QUESTIONS?</span>
       </div>
 
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-5 my-auto">
@@ -502,19 +509,19 @@ export function Slide10ThankYou({ onRestart }) {
           THANK YOU!
         </motion.h1>
         <p className="text-lg text-violet-100/90 leading-relaxed">
-          Thank you for exploring <b>FieldLab</b>—from Finite Field Axioms &amp; Extended Euclidean Inverses to Affine
-          Cryptography, Zero-Safe Unit Vectors, and AI Cosine Similarity.
+          Thank you for listening to our <b>FieldLab</b> presentation! We saw how prime clock numbers secure data and
+          how arrows help AI compare meaning.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2 font-mono text-xs">
           <span className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-amber-200">
-            ℤₚ Field iff p Prime
+            Prime = Clean Division
           </span>
           <span className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-emerald-300">
-            Key Valid iff gcd(a, m) = 1
+            No Common Factor = Safe Key
           </span>
           <span className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-violet-200">
-            cos θ = (A · B) / (‖A‖‖B‖)
+            Dot Product = AI Score
           </span>
         </div>
       </div>
@@ -537,7 +544,7 @@ export function Slide10ThankYou({ onRestart }) {
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#17132b] text-xs font-extrabold cursor-pointer transition-colors shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          Back to Slide 1
+          Start Again
         </button>
       </div>
     </div>
