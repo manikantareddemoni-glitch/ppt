@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #f2f9ff;
+  --bg-surface: #ffffff;
+  --text-primary: #0c2340;
+  --text-secondary: #4a6b8a;
+  --border-card: rgba(186, 230, 253, 0.9);
+  --accent-primary: #0284c7;
+  --accent-secondary: #0ea5e9;
+}
+
+.dark {
+  --bg-primary: #08121e;
+  --bg-surface: #0e1c2f;
+  --text-primary: #f0f9ff;
+  --text-secondary: #94b8d8;
+  --border-card: rgba(27, 50, 78, 0.95);
+  --accent-primary: #38bdf8;
+  --accent-secondary: #0ea5e9;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.slide-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 10px 30px -12px rgba(2, 132, 199, 0.14);
+}
+
+.dark .slide-card {
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+.math-pill {
+  background-color: rgba(14, 165, 233, 0.1);
+  color: #0284c7;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+.dark .math-pill {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
