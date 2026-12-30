@@ -1,44 +1,53 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Grid3X3, Maximize2, Minimize2, Moon, Sun, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Grid3X3, Maximize2, Minimize2, X } from 'lucide-react'
 import {
-  Slide01Overview,
-  Slide02ScalarFields,
-  Slide03FieldAxioms,
-  Slide04BijectionCayley,
-  Slide05ExtendedEuclid,
+  Slide01Welcome,
+  Slide02ProjectOverview,
+  Slide03ScalarFields,
+  Slide04FieldAxioms,
+  Slide05BijectionCayley,
 } from './slides/SlidesPart1'
 import {
-  Slide06AffineCipher,
-  Slide07VectorsParallelogram,
-  Slide08NormUnitVectors,
-  Slide09DotCosineAI,
-  Slide10ImpactSummary,
+  Slide06ExtendedEuclid,
+  Slide07AffineCipher,
+  Slide08VectorsAndNorm,
+  Slide09DotCosineImpact,
+  Slide10ThankYou,
 } from './slides/SlidesPart2'
 
 const SLIDES = [
-  { id: 1, title: 'Project Overview & 3 Mathematical Pillars', tag: 'Intro' },
-  { id: 2, title: 'Scalar Fields: Continuous ℝ vs. Modular ℤₚ', tag: 'Fields' },
-  { id: 3, title: 'The 7 Field Axioms & Zero Divisors', tag: 'Axioms' },
-  { id: 4, title: 'Multiplication Bijections & Cayley Tables', tag: 'Matrices' },
-  { id: 5, title: 'Extended Euclidean Algorithm & Bézout', tag: 'Inverses' },
-  { id: 6, title: 'Affine Cipher Mathematics & GF(2⁸)', tag: 'Crypto' },
-  { id: 7, title: 'Scalars vs. Vectors in ℝ² & ℝ³', tag: 'Vectors' },
-  { id: 8, title: 'Euclidean Norm & Zero-Safe Unit Vectors', tag: 'Norms' },
-  { id: 9, title: 'Dot Product, Orthogonality & AI Cosine', tag: 'AI Math' },
-  { id: 10, title: 'Real-World Applications & Summary', tag: 'Impact' },
+  { id: 1, title: 'Welcome & LG Group Team', tag: 'Welcome' },
+  { id: 2, title: 'Project Overview & 3 Mathematical Pillars', tag: 'Overview' },
+  { id: 3, title: 'Scalar Fields: Continuous ℝ vs. Modular ℤₚ', tag: 'Fields' },
+  { id: 4, title: 'The 7 Field Axioms & Zero Divisors', tag: 'Axioms' },
+  { id: 5, title: 'Bijections & Cayley Multiplication Tables', tag: 'Matrices' },
+  { id: 6, title: 'Extended Euclidean Algorithm & Bézout', tag: 'Inverses' },
+  { id: 7, title: 'Affine Cipher Cryptography & GF(2⁸)', tag: 'Crypto' },
+  { id: 8, title: 'Vectors, Euclidean Norm & Zero-Safe Units', tag: 'Vectors' },
+  { id: 9, title: 'Dot Product, AI Cosine & Applications', tag: 'AI Math' },
+  { id: 10, title: 'Thank You & Q&A Closing', tag: 'Closing' },
 ]
 
 export default function App() {
   const [slideIdx, setSlideIdx] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [darkMode, setDarkMode] = useState(false)
   const [gridOpen, setGridOpen] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [scale, setScale] = useState(1)
 
+  // Scale fixed 1280x720 16:9 PowerPoint canvas to fit viewport cleanly with zero scroll
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode)
-  }, [darkMode])
+    const updateScale = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const next = Math.min((vw - 24) / 1280, (vh - 58) / 720)
+      setScale(Math.max(0.25, next))
+    }
+    updateScale()
+    window.addEventListener('resize', updateScale)
+    return () => window.removeEventListener('resize', updateScale)
+  }, [])
 
   const goTo = useCallback(
     (next) => {
@@ -89,123 +98,80 @@ export default function App() {
   const renderSlide = () => {
     switch (slideIdx) {
       case 0:
-        return <Slide01Overview onJump={goTo} />
+        return <Slide01Welcome onNext={() => goTo(1)} />
       case 1:
-        return <Slide02ScalarFields />
+        return <Slide02ProjectOverview />
       case 2:
-        return <Slide03FieldAxioms />
+        return <Slide03ScalarFields />
       case 3:
-        return <Slide04BijectionCayley />
+        return <Slide04FieldAxioms />
       case 4:
-        return <Slide05ExtendedEuclid />
+        return <Slide05BijectionCayley />
       case 5:
-        return <Slide06AffineCipher />
+        return <Slide06ExtendedEuclid />
       case 6:
-        return <Slide07VectorsParallelogram />
+        return <Slide07AffineCipher />
       case 7:
-        return <Slide08NormUnitVectors />
+        return <Slide08VectorsAndNorm />
       case 8:
-        return <Slide09DotCosineAI />
+        return <Slide09DotCosineImpact />
       default:
-        return <Slide10ImpactSummary onJump={goTo} />
+        return <Slide10ThankYou onRestart={() => goTo(0)} />
     }
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#f2f9ff] dark:bg-[#08121e] text-slate-900 dark:text-slate-50 transition-colors">
-      {/* Top Deck Bar */}
-      <header className="px-4 sm:px-8 py-3 border-b border-sky-200/70 dark:border-[#1b324e] bg-white/80 dark:bg-[#0b1626]/85 backdrop-blur flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-sky-600 text-white font-mono font-extrabold text-sm flex items-center justify-center">
-            ℤₚ
-          </div>
-          <div>
-            <div className="text-sm font-extrabold leading-tight">FieldLab • Mathematical Presentation</div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Slide {slideIdx + 1} of {SLIDES.length} — {SLIDES[slideIdx].title}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setGridOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 dark:border-[#1b324e] bg-white dark:bg-[#0e1c2f] cursor-pointer hover:border-sky-400"
-          >
-            <Grid3X3 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-            <span className="hidden sm:inline">All 10 Slides</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setDarkMode((d) => !d)}
-            aria-label="Toggle Theme"
-            className="p-2 rounded-lg border border-sky-200 dark:border-[#1b324e] bg-white dark:bg-[#0e1c2f] cursor-pointer hover:border-sky-400"
-          >
-            {darkMode ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4 text-sky-600" />}
-          </button>
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            aria-label="Toggle Fullscreen"
-            className="p-2 rounded-lg border border-sky-200 dark:border-[#1b324e] bg-white dark:bg-[#0e1c2f] cursor-pointer hover:border-sky-400"
-          >
-            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
-        </div>
-      </header>
-
-      {/* Progress Track */}
-      <div className="h-1 bg-sky-100 dark:bg-[#0e1c2f]">
-        <motion.div
-          className="h-full bg-sky-500"
-          animate={{ width: `${((slideIdx + 1) / SLIDES.length) * 100}%` }}
-          transition={{ duration: 0.25 }}
-        />
-      </div>
-
-      {/* Main 16:9 Slide Stage */}
-      <main className="flex-1 flex items-center justify-center px-4 sm:px-8 py-5 overflow-hidden">
-        <div className="w-full max-w-6xl min-h-[540px] slide-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+    <div className="h-screen w-screen overflow-hidden bg-[#12131c] flex flex-col items-center justify-between py-2 px-3 select-none">
+      {/* Centered 16:9 PowerPoint Slide Canvas */}
+      <div className="flex-1 w-full flex items-center justify-center overflow-hidden">
+        <div
+          style={{
+            width: 1280,
+            height: 720,
+            transform: `scale(${scale})`,
+            transformOrigin: 'center center',
+          }}
+          className="shrink-0 rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.65)] ring-1 ring-white/10 bg-[#faf9f6]"
+        >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={slideIdx}
               custom={direction}
-              initial={{ opacity: 0, x: direction * 36 }}
+              initial={{ opacity: 0, x: direction * 28 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -36 }}
-              transition={{ duration: 0.24, ease: 'easeOut' }}
-              className="flex-1 flex flex-col"
+              exit={{ opacity: 0, x: direction * -28 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="w-full h-full"
             >
               {renderSlide()}
             </motion.div>
           </AnimatePresence>
         </div>
-      </main>
+      </div>
 
-      {/* Bottom Slide Controls */}
-      <footer className="px-4 sm:px-8 py-3 border-t border-sky-200/70 dark:border-[#1b324e] bg-white/80 dark:bg-[#0b1626]/85 backdrop-blur flex flex-wrap items-center justify-between gap-3">
+      {/* Minimal Floating Presenter Controls (PowerPoint HUD) */}
+      <div className="shrink-0 flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/8 border border-white/12 text-white backdrop-blur-xs">
         <button
           type="button"
           disabled={slideIdx === 0}
           onClick={() => goTo(slideIdx - 1)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold border border-sky-200 dark:border-[#1b324e] bg-white dark:bg-[#0e1c2f] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          aria-label="Previous Slide"
+          className="p-1 rounded-full hover:bg-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
         >
           <ChevronLeft className="w-4 h-4" />
-          Previous
         </button>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto">
+        <div className="flex items-center gap-1">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
               type="button"
               onClick={() => goTo(idx)}
               title={`${s.id}. ${s.title}`}
-              className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition-colors cursor-pointer ${
+              className={`w-6 h-6 rounded-full font-mono text-[11px] font-bold transition-colors cursor-pointer ${
                 idx === slideIdx
-                  ? 'bg-sky-600 text-white'
-                  : 'bg-sky-50 dark:bg-[#0e1c2f] text-slate-600 dark:text-slate-300 border border-sky-200/80 dark:border-[#1b324e] hover:border-sky-400'
+                  ? 'bg-amber-400 text-[#17132b]'
+                  : 'text-white/65 hover:text-white hover:bg-white/10'
               }`}
             >
               {s.id}
@@ -217,21 +183,40 @@ export default function App() {
           type="button"
           disabled={slideIdx === SLIDES.length - 1}
           onClick={() => goTo(slideIdx + 1)}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-sky-700"
+          aria-label="Next Slide"
+          className="p-1 rounded-full hover:bg-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
         >
-          Next Slide
           <ChevronRight className="w-4 h-4" />
         </button>
-      </footer>
 
-      {/* All 10 Slides Quick Drawer */}
+        <span className="w-px h-4 bg-white/15" />
+
+        <button
+          type="button"
+          onClick={() => setGridOpen((v) => !v)}
+          title="Slide Sorter (G)"
+          className="p-1 rounded-full hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
+        >
+          <Grid3X3 className="w-3.5 h-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          title="Fullscreen (F)"
+          className="p-1 rounded-full hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
+        >
+          {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+        </button>
+      </div>
+
+      {/* Slide Sorter Modal */}
       <AnimatePresence>
         {gridOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
             onClick={() => setGridOpen(false)}
           >
             <motion.div
@@ -239,31 +224,31 @@ export default function App() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl slide-card rounded-2xl p-6 space-y-4 max-h-[85vh] overflow-y-auto"
+              className="w-full max-w-3xl bg-[#faf9f6] text-[#1a1829] rounded-2xl p-6 space-y-4 shadow-2xl"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-extrabold">All 10 Mathematical Slides</h3>
-                <button type="button" onClick={() => setGridOpen(false)} className="p-1.5 rounded-lg hover:bg-sky-50 dark:hover:bg-[#08121e] cursor-pointer">
+                <h3 className="text-lg font-extrabold">Slide Sorter — All 10 Slides</h3>
+                <button type="button" onClick={() => setGridOpen(false)} className="p-1.5 rounded-lg hover:bg-violet-100 cursor-pointer">
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {SLIDES.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => goTo(idx)}
-                    className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       idx === slideIdx
-                        ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/40'
-                        : 'border-sky-200 dark:border-[#1b324e] hover:border-sky-400'
+                        ? 'border-[#6d28d9] bg-violet-50'
+                        : 'border-[#e6e2f0] bg-white hover:border-[#6d28d9]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400">
+                    <div className="flex items-center justify-between font-mono text-[11px] font-bold text-[#6d28d9]">
                       <span>SLIDE {String(s.id).padStart(2, '0')}</span>
                       <span>{s.tag}</span>
                     </div>
-                    <div className="text-sm font-bold mt-1 text-slate-900 dark:text-white">{s.title}</div>
+                    <div className="text-sm font-bold mt-0.5">{s.title}</div>
                   </button>
                 ))}
               </div>
