@@ -160,96 +160,149 @@ export function Slide01Welcome({ onNext }) {
   )
 }
 
-/* SLIDE 2: WHAT OUR PROJECT DOES (SIMPLE OVERVIEW) */
+/* SLIDE 2: WHAT OUR PROJECT DOES (ULTRA-SIMPLE VISUAL OVERVIEW) */
 export function Slide02ProjectOverview() {
   const pillars = [
     {
-      num: '01',
-      title: 'Clock Math (Prime Fields)',
-      eq: 'a × reverse ≡ 1 (mod p)',
-      points: [
-        'Compare normal decimal numbers vs. clock numbers.',
-        'Check the 7 simple math rules for any size n.',
-        'See why prime numbers let us divide cleanly.',
-      ],
-      color: 'text-[#6d28d9]',
+      num: 'PART 01',
+      title: 'Clock Math',
+      tagline: 'Numbers wrap around like a clock.',
+      points: ['Prime numbers divide cleanly', 'No decimals, no rounding errors'],
       badgeBg: 'bg-violet-50 border-violet-200 text-[#6d28d9]',
+      visual: (
+        <svg viewBox="0 0 180 86" className="w-full h-24 rounded-xl bg-[#faf9f6] border border-[#e6e2f0]">
+          <circle cx={90} cy={43} r={30} fill="none" stroke="rgba(109,40,217,0.22)" strokeWidth="2" strokeDasharray="4 3" />
+          {[0, 1, 2, 3, 4].map((v) => {
+            const a = (v / 5) * Math.PI * 2 - Math.PI / 2
+            const x = 90 + 30 * Math.cos(a)
+            const y = 43 + 30 * Math.sin(a)
+            return (
+              <g key={v}>
+                <circle cx={x} cy={y} r={8} fill={v === 2 ? '#059669' : '#6d28d9'} />
+                <text x={x} y={y + 3} textAnchor="middle" className="font-mono text-[9px] font-bold fill-white">
+                  {v}
+                </text>
+              </g>
+            )
+          })}
+          <motion.path
+            d="M 90 13 Q 120 43 108 67"
+            fill="none"
+            stroke="#ea580c"
+            strokeWidth="2.5"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1 }}
+          />
+        </svg>
+      ),
     },
     {
-      num: '02',
-      title: 'Secret Message Codes',
-      eq: 'Lock: (a × x + b) mod m',
-      points: [
-        'Find the unlock key step by step using division.',
-        'Lock and unlock words using clean number rules.',
-        'See how real AES security uses this same idea.',
-      ],
-      color: 'text-[#ea580c]',
+      num: 'PART 02',
+      title: 'Secret Codes',
+      tagline: 'Lock a word and unlock it back.',
+      points: ['Scramble letters with a secret key', 'Used inside real bank security'],
       badgeBg: 'bg-orange-50 border-orange-200 text-[#c2410c]',
+      visual: (
+        <svg viewBox="0 0 180 86" className="w-full h-24 rounded-xl bg-[#faf9f6] border border-[#e6e2f0]">
+          <rect x={16} y={24} width={44} height={38} rx={8} fill="#FFFFFF" stroke="#6d28d9" strokeWidth="2" />
+          <text x={38} y={47} textAnchor="middle" className="font-mono text-xs font-extrabold fill-[#1a1829]">HI</text>
+          <motion.line
+            x1={66}
+            y1={43}
+            x2={112}
+            y2={43}
+            stroke="#ea580c"
+            strokeWidth="3"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1, repeat: Infinity, repeatDelay: 1 }}
+          />
+          <text x={89} y={34} textAnchor="middle" className="font-mono text-[9px] font-bold fill-[#ea580c]">KEY</text>
+          <rect x={118} y={24} width={46} height={38} rx={8} fill="#ea580c" />
+          <text x={141} y={47} textAnchor="middle" className="font-mono text-xs font-extrabold fill-white">X7</text>
+        </svg>
+      ),
     },
     {
-      num: '03',
-      title: 'Arrows (Vectors) & AI',
-      eq: 'Score = (A · B) ÷ (‖A‖ × ‖B‖)',
-      points: [
-        'Learn how arrows stretch, shrink, and flip backwards.',
-        'Make any arrow length = 1 safely (no zero crash).',
-        'Measure the angle between arrows like AI does.',
-      ],
-      color: 'text-[#059669]',
+      num: 'PART 03',
+      title: 'Arrows & AI',
+      tagline: 'Compare things using arrow angles.',
+      points: ['Every arrow has size and direction', 'Closer angle means better AI match'],
       badgeBg: 'bg-emerald-50 border-emerald-200 text-[#047857]',
+      visual: (
+        <svg viewBox="0 0 180 86" className="w-full h-24 rounded-xl bg-[#faf9f6] border border-[#e6e2f0]">
+          <line x1={38} y1={68} x2={145} y2={68} stroke="#CBD5E1" strokeWidth="1.5" />
+          <line x1={38} y1={68} x2={38} y2={16} stroke="#CBD5E1" strokeWidth="1.5" />
+          <line x1={38} y1={68} x2={132} y2={68} stroke="#059669" strokeWidth="3.5" strokeLinecap="round" />
+          <motion.line
+            x1={38}
+            y1={68}
+            x2={118}
+            y2={24}
+            stroke="#6d28d9"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            animate={{ y2: [24, 34, 24] }}
+            transition={{ duration: 2.2, repeat: Infinity }}
+          />
+          <text x={126} y={28} className="font-mono text-[9.5px] font-bold fill-[#6d28d9]">A</text>
+          <text x={138} y={66} className="font-mono text-[9.5px] font-bold fill-[#059669]">B</text>
+        </svg>
+      ),
     },
   ]
 
   return (
-    <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-5">
+    <div className="h-full w-full bg-[#faf9f6] p-10 flex flex-col justify-between gap-6">
       <SlideHeader
-        tag="ABOUT THE PROJECT"
-        title="What FieldLab Explains in 3 Simple Parts"
-        subtitle="Learning math through live animations instead of long text"
+        tag="ABOUT OUR PROJECT"
+        title="What FieldLab Shows in 3 Easy Parts"
+        subtitle="Simple math explained with moving pictures"
         slideNum={2}
       />
 
       <div className="ppt-card rounded-2xl px-6 py-4 flex items-center justify-between gap-6">
         <div className="space-y-1">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">OUR MAIN GOAL</div>
-          <p className="text-base text-[#1a1829] leading-relaxed">
-            <b>FieldLab</b> shows why <b>Prime Numbers</b> lock secret data safely and how <b>Vectors (Arrows)</b> help
-            computers and AI compare ideas.
+          <div className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">SIMPLE GOAL</div>
+          <p className="text-lg font-bold text-[#1a1829]">
+            We use moving pictures to show how numbers lock data and how arrows help AI think.
           </p>
         </div>
         <div className="shrink-0 flex items-center gap-2 font-mono text-xs font-bold bg-[#faf9f6] border border-[#e6e2f0] px-4 py-2.5 rounded-xl">
           <Award className="w-4 h-4 text-[#6d28d9]" />
-          Live Visual Demos
+          3 Main Ideas
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-5 flex-1">
+      <div className="grid grid-cols-3 gap-6 flex-1">
         {pillars.map((p, idx) => (
           <motion.div
             key={p.num}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.08 }}
-            className="ppt-card rounded-2xl p-6 flex flex-col justify-between"
+            className="ppt-card rounded-2xl p-6 flex flex-col justify-between gap-4"
           >
             <div className="space-y-3">
               <span className={`inline-block px-2.5 py-0.5 rounded-md border font-mono text-xs font-bold ${p.badgeBg}`}>
-                PART {p.num}
+                {p.num}
               </span>
-              <h3 className="text-xl font-extrabold text-[#1a1829]">{p.title}</h3>
-              <div className={`font-mono text-xs font-bold bg-[#faf9f6] border border-[#e6e2f0] px-3 py-1.5 rounded-lg ${p.color}`}>
-                {p.eq}
-              </div>
-              <ul className="space-y-2.5 pt-1 text-sm text-[#534f6b] leading-snug">
-                {p.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#6d28d9] shrink-0" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-2xl font-extrabold text-[#1a1829]">{p.title}</h3>
+              <p className="text-sm font-semibold text-[#534f6b]">{p.tagline}</p>
             </div>
+
+            {p.visual}
+
+            <ul className="space-y-2 text-sm font-medium text-[#1a1829]">
+              {p.points.map((pt) => (
+                <li key={pt} className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#6d28d9] shrink-0" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>
